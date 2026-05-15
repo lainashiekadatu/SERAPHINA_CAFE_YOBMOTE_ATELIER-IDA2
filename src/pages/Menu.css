@@ -1,0 +1,238 @@
+/* --- CONTAINER CONSTRAINTS --- */
+.menu-interface {
+  /* This locks the width so it isn't "dikit" to the edge */
+  max-width: 1100px; 
+  margin: 50px auto; /* Adds space below Nav Bar and centers horizontally */
+  padding: 0 40px;
+}
+
+/* --- SEARCH BAR SPACING --- */
+.top-bar {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.search-input {
+  width: 100%;
+  max-width: 600px;
+  padding: 15px 25px; /* Restores the "already okay" padding */
+  border-radius: 40px;
+  border: 1px solid var(--beige);
+  background: var(--white);
+  font-size: 1rem;
+  outline: none;
+}
+
+/* --- RESTORED CATEGORY STYLING --- */
+.filter-shelf {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 50px;
+  flex-wrap: wrap;
+}
+
+.filter-tag {
+  padding: 10px 22px;
+  border-radius: 30px;
+  border: 1px solid var(--caramel);
+  background: transparent;
+  color: var(--dark-brown);
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 500;
+  font-family: inherit;
+}
+
+.filter-tag.active {
+  background: var(--dark-brown);
+  color: var(--cream);
+  border-color: var(--dark-brown);
+}
+
+/* --- GRID FOR 3-4 ITEMS PER ROW --- */
+.items-grid {
+  display: grid;
+  /* minmax(240px...) ensures 3 to 4 items depending on screen size */
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); 
+  gap: 30px;
+  justify-content: center;
+}
+
+.item-card {
+  background: var(--white);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(74, 55, 40, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.image-frame {
+  width: 100%;
+  height: 200px; /* Keeps images consistent and not "too big" */
+  overflow: hidden;
+}
+
+.image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --- BUTTONS --- */
+.item-details {
+  padding: 20px;
+  text-align: center;
+}
+
+.about-btn {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--caramel);
+  border-radius: 8px;
+  background: transparent;
+  margin-bottom: 10px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.add-to-cart-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: var(--deep-brown);
+  color: var(--white);
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* --- ITEM DETAILS GRID --- */
+.item-details {
+  padding: 20px; /* Reduced from 25px to save vertical space */
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  /* Reduced gap from 12px/15px to 8px for a tighter look */
+  gap: 8px; 
+}
+
+.item-details h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem; /* Slightly smaller to match the compact vibe */
+  margin-bottom: 2px;
+  color: #2D1B14;
+}
+
+/* --- BUTTONS --- */
+.about-btn, .add-to-cart-btn {
+  width: 100%;
+  padding: 10px; /* Reduced padding from 12px to 10px */
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.3s;
+  border: none;
+  font-size: 0.85rem; /* Slightly smaller text for better fit */
+}
+
+/* --- ABOUT THIS FOOD --- */
+.about-btn {
+  background-color: #D9C5B2;
+  color: #4A3728;
+}
+
+/* --- PRICE SPACING --- */
+.item-price {
+  color: #967259;
+  font-weight: 700;
+  font-size: 1rem;
+  /* Reduced margin to keep it tight with the buttons */
+  margin: 4px 0; 
+}
+
+/* --- ADD TO CART --- */
+.add-to-cart-btn {
+  background-color: #2D1B14;
+  color: #FFFFFF;
+}
+
+.add-to-cart-btn:hover {
+  background-color: #4A3728;
+}
+
+/* --- DESCRIPTION MODAL & OVERLAY --- */
+
+/* The dark background behind the popup */
+.description-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6); /* Dims the rest of the site */
+  z-index: 9998; /* Just below the box */
+  backdrop-filter: blur(3px); /* Optional: blurs the background */
+}
+
+/* The actual popup box */
+.description-box {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #FFFFFF;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  z-index: 9999; /* Highest priority */
+  width: 90%;
+  max-width: 500px;
+  text-align: center;
+  border: 1px solid #D9C5B2;
+  animation: modalPop 0.3s ease-out;
+}
+
+@keyframes modalPop {
+  from { opacity: 0; transform: translate(-50%, -40%); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+.description-box h2 {
+  font-family: 'Playfair Display', serif;
+  color: #2D1B14;
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+}
+
+.description-box p {
+  color: #4A3728;
+  line-height: 1.6;
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+}
+
+.description-box .close-btn {
+  background-color: #2D1B14;
+  color: #FFFFFF;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: 0.3s;
+}
+
+.description-box .close-btn:hover {
+  background-color: #4A3728;
+  transform: scale(1.05);
+}
+
